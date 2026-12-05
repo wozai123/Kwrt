@@ -54,3 +54,8 @@ CONFIG_POWER_SUPPLY=y
 CONFIG_THERMAL=y
 " >>target/linux/rockchip/armv8/config-6.12
 
+
+# NanoPi R28S: add AIC8800D80 SDIO Wi-Fi driver package
+git_clone_path master https://github.com/akorshun/aic8800-openwrt package/aic8800
+mkdir -p package/kernel
+mv package/aic8800 package/kernel/
