@@ -8,8 +8,10 @@
 
 name: Build OpenWrt
 
-on: 
+on:
   repository_dispatch:
+  push:
+    branches: ["25.12"]
 
 env:
   REPO_TOKEN: ${{ secrets.TOKEN_KIDDIN9 }}
@@ -31,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: ["${{ github.event.client_payload.target }}"]
+        target: ["${{ github.event.client_payload.target || 'rockchip_armv8' }}"]
         
     steps:
     - name: Checkout
