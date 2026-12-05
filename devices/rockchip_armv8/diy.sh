@@ -56,6 +56,6 @@ CONFIG_THERMAL=y
 
 
 # NanoPi R28S: add AIC8800D80 SDIO Wi-Fi driver package
-git_clone_path master https://github.com/akorshun/aic8800-openwrt package/aic8800
+git_clone_path 192b916cceff71afde4680a16cbf64218c26449f https://github.com/akorshun/aic8800-openwrt package/aic8800
 mkdir -p package/kernel
 mv package/aic8800 package/kernel/
